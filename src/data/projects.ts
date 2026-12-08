@@ -463,6 +463,114 @@ const allProjects: Project[] = [
       },
     ],
   },
+  // Random Map: screenshots and counts are from 2026-12-08. Swap the
+  // images in /public/projects/random-map/ and the stats below after
+  // site updates.
+  {
+    slug: 'random-map',
+    index: '00',
+    title: 'Random Map',
+    kicker: 'A 3D map of Miami that holds every Random Map DJ set, flyer and artist in one place.',
+    summary:
+      'Random Map films DJ sets in unexpected places around Miami. I’m on the team, I help produce the events, and I designed and built the site that puts all of it on one map.',
+    type: 'Design · Front-end · Event production',
+    year: '2026–',
+    palette: ['#e9e9e6', '#8c8c88', '#0a0a0b'],
+    meta: [
+      { k: 'Role', v: 'Team member · event production · design and code' },
+      { k: 'Timeline', v: '2026–Present' },
+      { k: 'Where', v: 'Miami, FL' },
+      { k: 'Type', v: 'Interactive archive' },
+    ],
+    stats: [
+      { value: '32', label: 'DJ sets on the map' },
+      { value: '8', label: 'Miami spots' },
+      { value: '4 days', label: 'First commit to launch' },
+    ],
+    cover: { src: '/projects/random-map/map-3d.jpg', alt: 'Random Map: the 3D city view with a pin and video for each venue', wide: true },
+    link: { label: 'randomxmap.com', href: 'https://randomxmap.com' },
+    sections: [
+      {
+        label: 'Why',
+        title: 'Everything under one roof',
+        body: [
+          'Random Map films DJ sets in places you wouldn’t expect: a tattoo shop, a wine bar, a lawn under the skyline. The sets, flyers, photos and artists were spread across YouTube and Instagram, so there was no single place to experience the whole series.',
+          'The idea itself is a map, so I wanted the archive to be one too. Every venue is a real spot in the city, and every set lives where it was filmed.',
+        ],
+      },
+      {
+        label: 'How it started',
+        title: 'From side project to the real site',
+        body: [
+          'It started as a side project. I built a first version on my own and showed it to the team. They liked the idea, we got the domain, and we launched it at randomxmap.com.',
+          'Being on the team helps. I also help produce the events, so I know what gets filmed, where, and what the site needs to show next.',
+        ],
+      },
+      {
+        label: 'The map',
+        title: 'Miami, built from real data',
+        body: [
+          'The city is drawn from OpenStreetMap: buildings with real heights, roads, bridges and the coastline, from Brickell up to Aventura and west to the airport. I wrote a build step that turns the raw map data into a compact file the browser can load quickly.',
+        ],
+        points: [
+          { k: 'Pins', v: 'Each venue shows its latest set as a small rotating billboard.' },
+          { k: 'Fly through', v: 'A timeline flies the camera through every set, oldest to newest.' },
+          { k: 'Radio', v: 'Plays the archive back to back.' },
+          { k: 'Random', v: 'Spins to a set somewhere in the city and starts playing it.' },
+        ],
+        media: [
+          { src: '/projects/random-map/venue-panel.jpg', alt: 'A venue open in the 3D view: the set, its flyer and links to YouTube and Instagram', wide: true },
+        ],
+      },
+      {
+        label: 'Details',
+        title: 'A city that’s awake',
+        body: [
+          'A static map felt dead next to the sets, so I filled the city with small things moving. Nothing explains itself. You notice them the longer you look around, the way you would in the real Miami at night.',
+        ],
+        points: [
+          { k: 'Traffic', v: 'Cars with headlights and taillights drive the real roads once you zoom in close.' },
+          { k: 'Waves', v: 'The sea is halftone dots that swell with two crossing wave trains, like the flyers, and foam rolls in on every shore.' },
+          { k: 'Boats', v: 'Speedboats, yachts and sailboats cruise the bay, each with a white wake, and they steer clear of land.' },
+          { k: 'Planes', v: 'Jets take off and land on MIA’s real runways: they line up, roll, climb out, or glide in and taxi off.' },
+          { k: 'Cruise ships', v: 'Docked along PortMiami, lined up with the real shoreline.' },
+          { k: 'Helicopters', v: 'They fly between landmarks and venues above the towers, and the police ones circle with a searchlight.' },
+        ],
+        wall: true,
+        media: [
+          { src: '/projects/random-map/detail-traffic.jpg', alt: 'Traffic on downtown highways', caption: 'Traffic' },
+          { src: '/projects/random-map/detail-boats.jpg', alt: 'A speedboat and its wake on the halftone sea', caption: 'Boats' },
+          { src: '/projects/random-map/detail-heli.jpg', alt: 'A police helicopter shining its searchlight on the city', caption: 'Helicopters' },
+          { src: '/projects/random-map/detail-waves.jpg', alt: 'Foam rolling in around the Venetian Islands', caption: 'Waves' },
+          { src: '/projects/random-map/detail-planes.jpg', alt: 'A jet lifting off a runway at MIA', caption: 'Planes' },
+          { src: '/projects/random-map/detail-ships.jpg', alt: 'Cruise ships docked at PortMiami', caption: 'Cruise ships' },
+        ],
+      },
+      {
+        label: 'For everyone',
+        title: 'A 2D map that always works',
+        body: [
+          'Not every phone can run a 3D city. If WebGL isn’t available or the 3D view fails to start, the site switches to a 2D map drawn from the same data, and visitors can pick it themselves. The 3D code only downloads for people who use it.',
+          'Every set has its own link, so the team can share a single DJ’s set and it opens straight to that spot on the map.',
+        ],
+        media: [
+          { src: '/projects/random-map/map-2d.jpg', alt: 'The 2D map: the same venues drawn flat', wide: true },
+        ],
+      },
+      {
+        label: 'Built with',
+        title: 'Simple to keep up to date',
+        body: [
+          'New sets come in from YouTube with a sync script, and every venue and set is checked at build time, so a typo can’t break the map. The site is static and hosted on Cloudflare.',
+        ],
+        points: [
+          { k: 'Front end', v: 'React, TypeScript and Three.js, built with Vite.' },
+          { k: 'Data', v: 'OpenStreetMap for the city; venues and sets in JSON, validated with Zod.' },
+          { k: 'Hosting', v: 'Static files on Cloudflare.' },
+        ],
+      },
+    ],
+  },
   {
     slug: 'exalt',
     index: '00',
@@ -607,7 +715,7 @@ const allProjects: Project[] = [
   },
 ];
 
-const order = ['redline', 'step', 'colectivo-under', 'ooln', 'exalt', 'tri-band-isolator', 'club-de-lo-roto'];
+const order = ['redline', 'step', 'colectivo-under', 'random-map', 'ooln', 'exalt', 'tri-band-isolator', 'club-de-lo-roto'];
 export const projects: Project[] = order
   .map((slug) => allProjects.find((p) => p.slug === slug)!)
   .map((p, i) => ({ ...p, index: String(i + 1).padStart(2, '0') }));

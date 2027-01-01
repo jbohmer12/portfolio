@@ -147,7 +147,13 @@ import { projects, awards, site } from '../data/projects';
     background: linear-gradient(to top, #2bff88, #ffd23f 70%, var(--accent));
     background-size: 100% 48px; background-position: bottom;
   }
-  @media (max-width: 720px) { .hud { justify-items: start; } }
+  .hud__hint { margin: 0; max-width: 16ch; text-align: right; }
+  @media (max-width: 720px) {
+    .hero { gap: 24px; }
+    .hud { justify-items: end; }
+    .meter i { height: 36px; }
+    .meter i::after { background-size: 100% 36px; }
+  }
 
   /* recognition strip */
   .recog { padding-block: 0 clamp(28px, 4vw, 48px); }
@@ -157,9 +163,12 @@ import { projects, awards, site } from '../data/projects';
   }
   .recog__strip li { background: var(--bg); padding: 16px 20px; display: grid; gap: 6px; align-content: start; }
   .recog__name { font-weight: 800; font-stretch: 125%; font-variation-settings: 'wdth' 125; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(18px, 1.8vw, 28px); line-height: 1; }
+  /* phones: keep the three side by side so the first project still shows early */
   @media (max-width: 720px) {
-    .recog__strip { grid-template-columns: 1fr; }
-    .recog__strip li { padding: 14px 0; }
+    .recog__strip li { padding: 12px 10px; gap: 4px; }
+    .recog__strip li:first-child { padding-left: 0; }
+    .recog__name { font-size: clamp(13px, 3.6vw, 18px); }
+    .recog__strip .mono { font-size: 9px; letter-spacing: 0.04em; }
   }
 
   /* work */

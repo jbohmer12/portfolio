@@ -93,16 +93,29 @@ const frag = /* glsl */ `
 
 type Palette = [string, string, string];
 
-export function initSignal(canvas: HTMLCanvasElement, initial?: Palette) {
+// onFail runs if WebGL can't start, the shader won't compile or the context is
+// lost later. The page then keeps the still frame behind the canvas.
+export function initSignal(canvas: HTMLCanvasElement, initial?: Palette, onFail?: () => void) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let renderer: WebGLRenderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   } catch {
-    canvas.style.display = 'none';
     return null;
   }
+  let running = true;
+  let raf = 0;
+  let failed = false;
+  const fail = () => {
+    if (failed) return;
+    failed = true;
+    running = false;
+    cancelAnimationFrame(raf);
+    onFail?.();
+  };
+  renderer.debug.onShaderError = () => fail();
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); fail(); });
   const coarse = matchMedia('(pointer: coarse)').matches;
   const dpr = Math.min(window.devicePixelRatio, coarse ? 1 : 1.5);
   renderer.setPixelRatio(dpr);
@@ -208,8 +221,6 @@ export function initSignal(canvas: HTMLCanvasElement, initial?: Palette) {
   const meters = Array.from(document.querySelectorAll<HTMLElement>('[data-band]'));
   const bands = { low: 0, mid: 0, high: 0 };
 
-  let running = true;
-  let raf = 0;
   const start = performance.now();
   const tick = () => {
     const t = (performance.now() - start) / 1000;
@@ -239,10 +250,12 @@ export function initSignal(canvas: HTMLCanvasElement, initial?: Palette) {
       el.style.setProperty('--v', v.toFixed(3));
     }
 
+    if (failed) return;
     renderer.render(scene, cam);
     if (running && !reduce) raf = requestAnimationFrame(tick);
   };
   tick();
+  if (failed) return null;
   if (reduce) {
     // re-render a few frames so palette changes still land
     const settle = () => { let n = 0; const s = () => { tick(); if (++n < 90) requestAnimationFrame(s); }; s(); };
@@ -251,6 +264,7 @@ export function initSignal(canvas: HTMLCanvasElement, initial?: Palette) {
   }
 
   document.addEventListener('visibilitychange', () => {
+    if (failed) return;
     running = !document.hidden;
     cancelAnimationFrame(raf);
     if (running) raf = requestAnimationFrame(tick);

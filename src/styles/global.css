@@ -3,7 +3,7 @@
   --bg: #08080a;
   --bg-2: #111114;
   --fg: #ecebe4;
-  --fg-dim: #8d8c86;
+  --fg-dim: #a3a29b; /* lifted so small labels stay readable over the visuals */
   --fg-faint: #3a3a3e;
   --line: rgba(236, 235, 228, 0.14);
   --accent: #ff3b1f;
@@ -80,6 +80,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 section { position: relative; }
 
 /* ───────── Background shader ───────── */
+/* Still frame of the patch: shows while Three.js loads and stays if WebGL can't run. */
+.signal-still {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: #08080a var(--still) center / cover no-repeat; /* dark on purpose: the light theme inverts it */
+  transition: opacity 0.6s var(--ease-out);
+}
+:root[data-theme='light'] .signal-still[data-ink] { background-image: url(/signal/ink.jpg); }
+.no-gl #gl { display: none; }
+.no-gl .hud { display: none; } /* the meters only mean something when the live patch runs */
 #gl {
   position: fixed; inset: 0; width: 100vw; height: 100lvh;
   z-index: 0; pointer-events: none;
@@ -94,7 +103,17 @@ section { position: relative; }
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 18px var(--gutter);
   mix-blend-mode: difference; color: #fff;
+  transition: background-color 0.4s var(--ease-out), padding 0.4s var(--ease-out);
 }
+/* once the page scrolls, the header gets a backdrop so content never runs under the name and links */
+.nav.is-scrolled {
+  mix-blend-mode: normal; color: var(--fg);
+  padding-block: 14px;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.menu-open .nav.is-scrolled { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav a { position: relative; }
 .nav__links { display: flex; gap: clamp(14px, 2.4vw, 36px); }
 .nav__links a::after {
@@ -107,15 +126,12 @@ section { position: relative; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 .nav__clock { min-width: 9ch; text-align: right; }
 .nav__status { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 720px) { .nav__clock, .nav .nav__status { display: none; } }
-
-/* mobile: soft fade under the nav so text doesn't collide with it */
 @media (max-width: 720px) {
-  body::before {
-    content: ''; position: fixed; top: 0; left: 0; right: 0; height: 84px; z-index: 39; pointer-events: none;
-    background: linear-gradient(to bottom, var(--bg) 35%, transparent);
-  }
+  .nav__clock { display: none; }
+  .nav { gap: 12px; }
+  .nav .nav__status { margin-left: auto; } /* Open to work stays visible on phones */
 }
+@media (max-width: 359px) { .nav .nav__status { display: none; } }
 
 /* mobile menu */
 .nav__menu { display: none; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-family: var(--font-mono); padding: 10px 0 10px 10px; }
@@ -133,9 +149,10 @@ section { position: relative; }
   padding: 96px var(--gutter) max(24px, env(safe-area-inset-bottom));
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--ease);
+  clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--ease), visibility 0s linear 0.8s;
+  visibility: hidden; /* closed menu links stay out of the keyboard path */
 }
-.menu-open .menu { clip-path: inset(0 0 0 0); }
+.menu-open .menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 0.8s var(--ease); }
 @media (max-width: 720px) { .menu { display: flex; } }
 .menu__links { display: grid; gap: 4px; }
 .menu__links a {
@@ -160,11 +177,15 @@ section { position: relative; }
 @media (hover: none) and (pointer: coarse) { .hint-fine { display: none; } .hint-touch { display: inline; } }
 
 /* ───────── Page transition ───────── */
+/* A quick fade in the page's own color (no light flash on the dark site). */
 .curtain {
   position: fixed; inset: 0; z-index: 70; pointer-events: none;
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  background: var(--bg); opacity: 0;
+  transition: opacity 0.2s ease-out;
 }
-.curtain span { background: var(--fg); transform: scaleY(0); transform-origin: bottom; }
+.curtain.is-leaving { opacity: 1; }
+.pt-in .curtain { opacity: 1; animation: pt-in 0.3s ease-out 0.05s forwards; }
+@keyframes pt-in { to { opacity: 0; } }
 
 /* ───────── Buttons ───────── */
 .btn {
@@ -211,6 +232,15 @@ a:hover .arrow { transform: translate(3px, -3px); }
   color: rgba(255,255,255,0.75); mix-blend-mode: difference;
 }
 
+/* ───────── Keyboard focus ───────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.row:focus-visible { outline-offset: -2px; }
+.skip {
+  position: fixed; top: 12px; left: 12px; z-index: 90; padding: 10px 16px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
 /* ───────── Reveal defaults (JS enhances) ───────── */
 .js [data-reveal] { opacity: 0; transform: translateY(40px); }
 .js [data-split]:not(.is-split) { visibility: hidden; }
@@ -234,13 +264,14 @@ a:hover .arrow { transform: translate(3px, -3px); }
   --bg: #f3f1ea;
   --bg-2: #e7e4dc;
   --fg: #111113;
-  --fg-dim: #6a6863;
+  --fg-dim: #5d5b56;
   --fg-faint: #c8c5bd;
   --line: rgba(17, 17, 19, 0.14);
   color-scheme: light;
 }
 /* the shader is built for black; invert it and rotate the hue back so lines keep their color */
-html:root[data-theme='light'] #gl { filter: invert(1) hue-rotate(180deg) saturate(1.1); }
+html:root[data-theme='light'] #gl,
+html:root[data-theme='light'] .signal-still { filter: invert(1) hue-rotate(180deg) saturate(1.1); }
 /* palette colors used as text get darkened so they stay readable on paper */
 html:root[data-theme='light'] .stat .display,
 html:root[data-theme='light'] .chapter__label p,
@@ -259,4 +290,5 @@ html:root[data-theme='light'] .theme-toggle__icon { transform: rotate(180deg); }
 /* big titles use a difference blend for dark mode; on paper just draw them in ink */
 html:root[data-theme='light'] .hero__title,
 html:root[data-theme='light'] .cs-title,
-html:root[data-theme='light'] .a-hero h1 { color: var(--fg); mix-blend-mode: normal; }
+html:root[data-theme='light'] .a-hero h1,
+html:root[data-theme='light'] .more-hero__title { color: var(--fg); mix-blend-mode: normal; }

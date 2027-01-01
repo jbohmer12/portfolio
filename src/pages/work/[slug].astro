@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const { project: p, next } = Astro.props as { project: Project; next: Project };
 ---
-<Base title={`${p.title} · Joaquin Böhmer`} description={p.summary} palette={p.palette} active="work">
+<Base title={`${p.title} · Joaquin Böhmer`} description={p.summary} palette={p.palette} active="work" still={p.slug}>
   <article style={`--p1:${p.palette[0]};--p2:${p.palette[1]};--p3:${p.palette[2]}`}>
     <!-- head -->
     <header class="cs-hero wrap" data-hero>
@@ -24,6 +24,11 @@ const { project: p, next } = Astro.props as { project: Project; next: Project };
       <h1 class="display h-xl cs-title" data-split data-split-now>{p.title}</h1>
       <p class="lead cs-kicker" data-reveal>{p.kicker}</p>
     </header>
+
+    <!-- cover -->
+    <section class="wrap cover">
+      <MediaBlock media={{ ...p.cover, wide: true }} palette={p.palette} parallax eager />
+    </section>
 
     <!-- meta -->
     <section class="wrap">
@@ -37,11 +42,6 @@ const { project: p, next } = Astro.props as { project: Project; next: Project };
         ))}
       </dl>
       <hr class="rule" data-draw />
-    </section>
-
-    <!-- cover -->
-    <section class="wrap cover">
-      <MediaBlock media={{ ...p.cover, wide: true }} palette={p.palette} parallax />
     </section>
 
     <!-- stats -->
@@ -111,23 +111,24 @@ const { project: p, next } = Astro.props as { project: Project; next: Project };
 </Base>
 
 <style>
-  .cs-hero { min-height: 92svh; display: flex; flex-direction: column; padding-top: 84px; padding-bottom: 40px; }
+  /* short hero so the cover image lands in the first screen */
+  .cs-hero { display: flex; flex-direction: column; padding-top: clamp(84px, 11vh, 120px); padding-bottom: clamp(24px, 3vw, 40px); }
   .cs-hero__top { display: flex; justify-content: space-between; color: var(--fg-dim); }
   .back:hover { color: var(--fg); }
   .award-chip {
-    margin: auto 0 18px; align-self: start; padding: 8px 14px; border: 1px solid #ffd23f; color: #ffd23f; border-radius: 999px;
+    margin: clamp(32px, 6vh, 72px) 0 18px; align-self: start; padding: 8px 14px; border: 1px solid #ffd23f; color: #ffd23f; border-radius: 999px;
   }
-  .cs-title { margin: 0; mix-blend-mode: difference; color: #fff; }
+  .cs-title { margin: 0; mix-blend-mode: difference; color: #fff; font-size: clamp(44px, 8.4vw, 168px); }
   .award-chip + .cs-title { margin-top: 0; }
-  .cs-hero__top + .cs-title { margin-top: auto; }
-  .cs-kicker { margin: 28px 0 0; max-width: 26ch; }
+  .cs-hero__top + .cs-title { margin-top: clamp(32px, 6vh, 72px); }
+  .cs-kicker { margin: 20px 0 0; max-width: 32ch; }
 
   .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 28px 0; }
   .meta dt { margin-bottom: 8px; }
   .meta dd { margin: 0; font-size: clamp(15px, 1.2vw, 18px); }
   @media (max-width: 760px) { .meta { grid-template-columns: 1fr 1fr; } }
 
-  .cover { padding-block: clamp(40px, 6vw, 80px); }
+  .cover { padding-block: 0 clamp(32px, 5vw, 64px); }
 
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding-block: clamp(40px, 6vw, 80px); }
   .stat { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 20px; }

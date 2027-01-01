@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { site, graphic, side, earlier, type GraphicItem } from '../data/projects';
+
+// Graphic & print: one tile per project. A project with several pieces shows its
+// first piece and opens the whole set in the lightbox, so the grid shows range, not repeats.
+const groups: { title: string; cover: GraphicItem; items: GraphicItem[] }[] = [];
+for (const g of graphic) {
+  const found = groups.find((x) => x.title === g.title);
+  if (found) found.items.push(g);
+  else groups.push({ title: g.title, cover: g, items: [g] });
+}
+---
+<Base title={`More work · ${site.name}`} active="work" description="Side projects, product concepts from SCAD, and graphic and print work by Joaquin Böhmer.">
+  <section class="more-hero wrap" data-hero>
+    <a href="/#work" class="back mono">← Selected work</a>
+    <h1 class="display h-lg more-hero__title" data-split data-split-now>More work</h1>
+    <p class="lead more-hero__lead" data-reveal>Small tools I built, product concepts from SCAD, and graphic &amp; print.</p>
+  </section>
+
+  <!-- ───────── SIDE PROJECTS ───────── -->
+  <section class="side wrap" id="side">
+    <div class="work__head">
+      <p class="mono dim" data-reveal>Side projects</p>
+      <p class="mono dim" data-reveal>Small tools and apps</p>
+    </div>
+    <hr class="rule" data-draw />
+    <div class="side__grid">
+      {side.map((sp) => (
+        <article class="side__item" data-reveal>
+          <a
+            href={sp.link?.href ?? sp.img}
+            target={sp.link ? '_blank' : undefined}
+            rel={sp.link ? 'noopener' : undefined}
+            data-lightbox={sp.link ? undefined : ''}
+            data-lb-set={sp.link ? undefined : JSON.stringify([{ src: sp.img, caption: `${sp.title}: ${sp.type}` }])}
+            aria-label={sp.link ? `${sp.title}: ${sp.link.label}` : `${sp.title} screenshot, view larger`}
+            class:list={['side__img', { 'side__img--contain': !!sp.bg }]}
+            style={sp.bg ? `background:${sp.bg}` : undefined}
+          >
+            <img src={sp.img} width={sp.w} height={sp.h} alt={`${sp.title} screenshot`} loading="lazy" decoding="async" />
+          </a>
+          <div class="side__text">
+            <h3 class="display side__title">{sp.title}</h3>
+            <p class="mono dim">{sp.type}</p>
+            {sp.body.map((b) => <p class="side__body">{b}</p>)}
+            {sp.link ? <a class="btn" href={sp.link.href} target="_blank" rel="noopener">{sp.link.label} <span class="arrow">↗</span></a> : <span class="mono dim">In use by a client · Private</span>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ───────── EARLIER WORK ───────── -->
+  <section class="earlier wrap" id="earlier">
+    <div class="work__head">
+      <p class="mono dim" data-reveal>Earlier work</p>
+      <p class="mono dim" data-reveal>Product concepts from SCAD</p>
+    </div>
+    <hr class="rule" data-draw />
+    <div class="earlier__grid">
+      {earlier.map((e) => (
+        <article class="earlier__item" data-reveal>
+          <div class="earlier__imgs">
+            {e.imgs.map((im) => im.src.endsWith('.mp4')
+              ? <video src={im.src} poster={im.poster} width={im.w} height={im.h} aria-label={im.alt} autoplay muted loop playsinline preload="metadata"></video>
+              : <img src={im.src} width={im.w} height={im.h} alt={im.alt} loading="lazy" decoding="async" />)}
+          </div>
+          <div class="earlier__text">
+            <h3 class="display earlier__title">{e.title}</h3>
+            <p class="mono dim">{e.type} · {e.year}</p>
+            <p class="earlier__body">{e.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ───────── GRAPHIC & PRINT ───────── -->
+  <section class="graphic wrap" id="graphic">
+    <div class="work__head">
+      <p class="mono dim" data-reveal>Graphic &amp; print</p>
+      <p class="mono dim" data-reveal>Posters · Editorial · Campaigns · Type</p>
+    </div>
+    <hr class="rule" data-draw />
+    <p class="lead graphic__intro" data-split>Posters, editorial spreads, campaigns and type.</p>
+    <ul class="gallery" role="list">
+      {groups.map((g) => (
+        <li class:list={['gallery__item', g.cover.span && `gallery__item--${g.cover.span}`]} data-reveal>
+          <a
+            href={g.cover.src}
+            data-lightbox
+            data-lb-set={JSON.stringify(g.items.map((it) => ({ src: it.src, caption: `${it.title}: ${it.type}` })))}
+            aria-label={g.items.length > 1 ? `${g.title}: ${g.items.length} images, view set` : `${g.title}: ${g.cover.type}, view larger`}
+          >
+            <img src={g.cover.src} width={g.cover.w} height={g.cover.h} alt={`${g.title}: ${g.cover.type}`} loading="lazy" decoding="async" />
+            {g.items.length > 1 && <span class="gallery__count mono">{g.items.length} images</span>}
+          </a>
+          <p class="gallery__cap"><span>{g.title}</span><span class="mono dim">{g.items.length > 1 ? `${g.items.length} pieces` : g.cover.type}</span></p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Lightbox />
+</Base>
+
+<style>
+  .more-hero { display: grid; gap: 24px; padding-top: clamp(96px, 14vh, 150px); padding-bottom: 0; }
+  .more-hero .back { color: var(--fg-dim); }
+  .more-hero .back:hover { color: var(--fg); }
+  .more-hero__title { margin: 0; mix-blend-mode: difference; color: #fff; }
+  .more-hero__lead { margin: 0; }
+  .work__head { display: flex; justify-content: space-between; margin-bottom: 18px; }
+  /* side projects */
+  .side { padding-block: clamp(56px, 8vw, 110px) 0; }
+  .side__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(28px, 4vw, 48px); }
+  .side__item { display: grid; gap: 20px; align-content: start; }
+  .side__img { display: block; overflow: hidden; border-radius: 4px; background: var(--bg-2); aspect-ratio: 16 / 9; }
+  .side__img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform 0.9s var(--ease-out); }
+  .side__img:hover img { transform: scale(1.03); }
+  .side__img--contain img { object-fit: contain; object-position: center; }
+  .side__text { display: grid; gap: 10px; justify-items: start; }
+  .side__title { font-size: clamp(28px, 3vw, 44px); margin: 0; }
+  .side__text .mono { margin: 0 0 6px; }
+  .side__body { margin: 0; color: color-mix(in srgb, var(--fg) 80%, transparent); max-width: 52ch; line-height: 1.55; }
+  .side__text .btn { margin-top: 8px; }
+  @media (max-width: 860px) { .side__grid { grid-template-columns: 1fr; } }
+
+  /* earlier work */
+  .earlier { padding-block: clamp(80px, 12vw, 160px) 0; }
+  .earlier__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(28px, 4vw, 48px); }
+  .earlier__item { display: grid; gap: 18px; align-content: start; }
+  /* the row has a fixed shape so media loading (esp. the video in Safari) can never resize it */
+  .earlier__imgs { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: minmax(0, 1fr); gap: 10px; aspect-ratio: 20 / 9; contain: layout; }
+  .earlier__imgs img, .earlier__imgs video { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; border-radius: 4px; background: var(--bg-2); }
+  .earlier__text { display: grid; gap: 8px; }
+  .earlier__title { font-size: clamp(24px, 2.4vw, 36px); margin: 0; }
+  .earlier__text .mono { margin: 0 0 4px; }
+  .earlier__body { margin: 0; color: color-mix(in srgb, var(--fg) 80%, transparent); max-width: 52ch; line-height: 1.55; }
+  @media (max-width: 860px) { .earlier__grid { grid-template-columns: 1fr; } }
+
+  /* graphic */
+  .graphic { padding-block: clamp(80px, 12vw, 160px) 0; }
+  .graphic__intro { margin: 28px 0 clamp(36px, 5vw, 64px); max-width: 20ch; }
+  /* masonry: rows are 4px tall; JS sets each item's row span from its real height */
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 4px; grid-auto-flow: dense; column-gap: clamp(10px, 1.4vw, 20px); }
+  .gallery__item { padding-bottom: clamp(18px, 2vw, 28px); align-self: start; }
+  .gallery__item--wide { grid-column: span 2; }
+  .gallery__item--full { grid-column: 1 / -1; }
+  .gallery__item a { display: block; overflow: hidden; border-radius: 4px; background: var(--bg-2); }
+  .gallery__item img { display: block; width: 100%; height: auto; transition: transform 0.9s var(--ease-out); }
+  .gallery__item a:hover img { transform: scale(1.03); }
+  .gallery__cap { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 0; font-size: 13px; }
+  .gallery__cap span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 860px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .gallery__item--wide, .gallery__item--full { grid-column: 1 / -1; }
+    .gallery__cap { flex-direction: column; gap: 2px; font-size: 12px; }
+  }
+  .gallery__item a { position: relative; }
+  .gallery__count {
+    position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; border-radius: 999px;
+    background: rgba(8,8,10,0.78); color: #ecebe4; font-size: 10px;
+  }
+</style>

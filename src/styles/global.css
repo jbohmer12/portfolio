@@ -113,6 +113,7 @@ section { position: relative; }
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   box-shadow: 0 1px 0 var(--line);
 }
+.lb-open .nav { visibility: hidden; }
 .menu-open .nav.is-scrolled { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav a { position: relative; }
 .nav__links { display: flex; gap: clamp(14px, 2.4vw, 36px); }

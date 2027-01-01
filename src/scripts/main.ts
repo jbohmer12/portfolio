@@ -184,11 +184,13 @@ if (lb && lbLinks.length) {
     opener = a;
     show(0);
     lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
+    root.classList.add('lb-open'); // the viewer lives inside <main>, so the header is hidden while it's open
     lenis?.stop();
     closeBtn.focus();
   };
   const close = () => {
     lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true');
+    root.classList.remove('lb-open');
     lenis?.start();
     opener?.focus();
   };

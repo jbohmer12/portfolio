@@ -1,0 +1,27 @@
+---
+// Image viewer. Any link with data-lightbox opens it; data-lb-set holds the
+// images to step through (JSON list of { src, caption }). Logic lives in main.ts.
+---
+<div class="lightbox" data-lightbox-root aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox__close mono" data-lb-close>Close ✕</button>
+  <button class="lightbox__nav lightbox__prev mono" data-lb-prev aria-label="Previous image">←</button>
+  <img alt="" />
+  <button class="lightbox__nav lightbox__next mono" data-lb-next aria-label="Next image">→</button>
+  <p class="lightbox__cap mono"></p>
+</div>
+
+<style>
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+    background: rgba(5,5,7,0.94); opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity 0.4s var(--ease-out), visibility 0s linear 0.4s;
+    padding: 64px clamp(16px, 6vw, 96px); color: #ecebe4;
+  }
+  .lightbox.is-open { opacity: 1; pointer-events: auto; visibility: visible; transition: opacity 0.4s var(--ease-out); }
+  .lightbox img { max-width: 100%; max-height: calc(100svh - 140px); object-fit: contain; }
+  .lightbox__close { position: absolute; top: 18px; right: var(--gutter); }
+  .lightbox__cap { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: #a3a29b; }
+  .lightbox__nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; padding: 16px; }
+  .lightbox__nav[hidden] { display: none; }
+  .lightbox__prev { left: 8px; } .lightbox__next { right: 8px; }
+</style>

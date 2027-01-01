@@ -7,16 +7,29 @@ gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const root = document.documentElement;
-root.classList.add('js');
+root.classList.add('js', 'anim-ready'); // anim-ready tells the head watchdog the script loaded
 
 // ── Signal background ──────────────────────────────────────
 // Three.js is loaded lazily so text and layout paint first.
 type Signal = { setPalette: (p: [string, string, string]) => void; setIntensity: (v: number) => void };
 let signal: Signal | null = null;
 const queued: { palette?: [string, string, string]; intensity?: number } = {};
+// A still frame of the patch (.signal-still) sits behind the canvas. It shows while
+// Three.js loads and stays if WebGL can't run, so the hero is never a black screen.
+const still = document.querySelector<HTMLElement>('.signal-still');
+let glFailed = false;
 const signalProxy: Signal = {
   setPalette: (p) => { signal ? signal.setPalette(p) : (queued.palette = p); },
-  setIntensity: (v) => { signal ? signal.setIntensity(v) : (queued.intensity = v); },
+  setIntensity: (v) => {
+    signal ? signal.setIntensity(v) : (queued.intensity = v);
+    if (glFailed && still) still.style.opacity = String(Math.max(0.3, Math.min(1, v)));
+  },
+};
+const markNoGl = () => {
+  glFailed = true;
+  signal = null;
+  root.classList.add('no-gl');
+  if (still && queued.intensity !== undefined) still.style.opacity = String(Math.max(0.3, Math.min(1, queued.intensity)));
 };
 const canvas = document.getElementById('gl') as HTMLCanvasElement | null;
 const pagePalette = document.body.dataset.palette?.split(',') as [string, string, string] | undefined;
@@ -29,10 +42,13 @@ const basePaletteFor = (): [string, string, string] =>
 signalProxy.setPalette(basePaletteFor());
 if (!fine) signalProxy.setIntensity(0.8);
 if (canvas) {
-  import('./signal').then(({ initSignal }) => {
-    signal = initSignal(canvas, queued.palette);
-    if (signal && queued.intensity !== undefined) signal.setIntensity(queued.intensity);
-  });
+  import('./signal')
+    .then(({ initSignal }) => {
+      signal = initSignal(canvas, queued.palette, markNoGl);
+      if (!signal) return markNoGl();
+      if (queued.intensity !== undefined) signal.setIntensity(queued.intensity);
+    })
+    .catch(markNoGl);
 }
 let atBase = true;
 window.addEventListener('themechange', () => { if (atBase) signalProxy.setPalette(basePaletteFor()); });
@@ -63,8 +79,10 @@ function splitLines(el: HTMLElement) {
   el.innerHTML = lines.map((l) => `<span class="line-mask"><span class="line-inner">${l.join(' ')}</span></span>`).join('');
 }
 
-document.fonts.ready.then(() => {
+// Don't let a slow font load hold the headings back: split after 1.5 s at most.
+Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => {
   document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+    if (el.classList.contains('is-split')) return;
     splitLines(el);
     const inners = el.querySelectorAll('.line-inner');
     if (!reduce) gsap.set(inners, { yPercent: 105 });
@@ -106,37 +124,20 @@ if (!reduce) {
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
 }
 
-// ── Project index: hover re-tints the signal + floating preview ─
-const preview = document.querySelector<HTMLElement>('.preview');
+// ── Project index: hover re-tints the signal ───────────────
+// Every row shows its image all the time; hover is the bonus on desktop.
 const rows = document.querySelectorAll<HTMLElement>('[data-project]');
-if (rows.length) {
-  let px: ((v: number) => void) | null = null, py: ((v: number) => void) | null = null;
-  if (preview && fine) {
-    px = gsap.quickTo(preview, 'x', { duration: 0.6, ease: 'power3' });
-    py = gsap.quickTo(preview, 'y', { duration: 0.6, ease: 'power3' });
-    window.addEventListener('pointermove', (e) => { px!(e.clientX); py!(e.clientY); }, { passive: true });
-  }
-  if (fine) rows.forEach((row) => {
+if (rows.length && fine) {
+  rows.forEach((row) => {
     const pal = row.dataset.palette!.split(',') as [string, string, string];
     row.addEventListener('pointerenter', () => {
       atBase = false;
       signalProxy.setPalette(pal);
       signalProxy.setIntensity(1);
-      if (preview) {
-        preview.style.setProperty('--p1', pal[0]);
-        preview.style.setProperty('--p2', pal[1]);
-        preview.style.setProperty('--p3', pal[2]);
-        preview.querySelector('.preview__title')!.textContent = row.dataset.title ?? '';
-        const img = preview.querySelector<HTMLImageElement>('img');
-        const src = row.dataset.cover;
-        if (img) { if (src) { img.src = src; img.hidden = false; } else img.hidden = true; }
-        preview.classList.add('is-on');
-      }
     });
     row.addEventListener('pointerleave', () => {
       atBase = true;
       signalProxy.setPalette(basePaletteFor());
-      preview?.classList.remove('is-on');
     });
   });
 }
@@ -156,36 +157,58 @@ if (gallery) {
   document.fonts.ready.then(layout);
 }
 
-// ── Lightbox (graphic & print gallery) ─────────────────────
+// ── Lightbox ───────────────────────────────────────────────
+// Each trigger opens its own set (data-lb-set, a JSON list of {src, caption}).
+// A grouped gallery tile opens every image of that project; a single image opens alone.
+type Slide = { src: string; caption: string };
 const lb = document.querySelector<HTMLElement>('[data-lightbox-root]');
 const lbLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-lightbox]'));
 if (lb && lbLinks.length) {
   const img = lb.querySelector('img')!;
   const cap = lb.querySelector<HTMLElement>('.lightbox__cap')!;
+  const closeBtn = lb.querySelector<HTMLButtonElement>('[data-lb-close]')!;
+  const navBtns = lb.querySelectorAll<HTMLElement>('.lightbox__nav');
+  let set: Slide[] = [];
   let idx = 0;
+  let opener: HTMLElement | null = null;
   const show = (i: number) => {
-    idx = (i + lbLinks.length) % lbLinks.length;
-    const a = lbLinks[idx];
-    img.src = a.href; img.alt = a.dataset.caption ?? '';
-    cap.textContent = `${a.dataset.caption ?? ''}  ·  ${idx + 1}/${lbLinks.length}`;
+    idx = (i + set.length) % set.length;
+    const s = set[idx];
+    img.src = s.src; img.alt = s.caption;
+    cap.textContent = set.length > 1 ? `${s.caption}  ·  ${idx + 1}/${set.length}` : s.caption;
   };
-  const open = (i: number) => { show(i); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis?.stop(); };
-  const close = () => { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); lenis?.start(); };
-  lbLinks.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); open(i); }));
-  lb.querySelector('[data-lb-close]')!.addEventListener('click', close);
+  const open = (a: HTMLAnchorElement) => {
+    try { set = JSON.parse(a.dataset.lbSet || '[]'); } catch { set = []; }
+    if (!set.length) set = [{ src: a.href, caption: a.dataset.caption ?? '' }];
+    navBtns.forEach((b) => { b.hidden = set.length < 2; });
+    opener = a;
+    show(0);
+    lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false');
+    root.classList.add('lb-open'); // the viewer lives inside <main>, so the header is hidden while it's open
+    lenis?.stop();
+    closeBtn.focus();
+  };
+  const close = () => {
+    lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true');
+    root.classList.remove('lb-open');
+    lenis?.start();
+    opener?.focus();
+  };
+  lbLinks.forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(a); }));
+  closeBtn.addEventListener('click', close);
   lb.querySelector('[data-lb-prev]')!.addEventListener('click', (e) => { e.stopPropagation(); show(idx - 1); });
   lb.querySelector('[data-lb-next]')!.addEventListener('click', (e) => { e.stopPropagation(); show(idx + 1); });
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   window.addEventListener('keydown', (e) => {
     if (!lb.classList.contains('is-open')) return;
     if (e.key === 'Escape') close();
-    if (e.key === 'ArrowLeft') show(idx - 1);
-    if (e.key === 'ArrowRight') show(idx + 1);
+    if (e.key === 'ArrowLeft' && set.length > 1) show(idx - 1);
+    if (e.key === 'ArrowRight' && set.length > 1) show(idx + 1);
   });
   // swipe on touch
   let sx = 0;
   lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
+  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (set.length > 1 && Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
 }
 
 // ── Mobile menu ────────────────────────────────────────────
@@ -246,28 +269,44 @@ if (rows.length && !fine) {
   pick();
 }
 
-// ── Page transitions (curtain) ─────────────────────────────
+// ── Header: solid once the page scrolls ────────────────────
+// At the top it stays see-through over the hero; once content moves under it,
+// it gets a blurred backdrop so text never collides with the name and links.
+const nav = document.querySelector<HTMLElement>('.nav');
+if (nav) {
+  let navQueued = false;
+  const paintNav = () => { navQueued = false; nav.classList.toggle('is-scrolled', window.scrollY > 24); };
+  const onNavScroll = () => { if (!navQueued) { navQueued = true; requestAnimationFrame(paintNav); } };
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+  lenis?.on('scroll', onNavScroll);
+  paintNav();
+}
+
+// ── Page transitions: a quick fade ─────────────────────────
+// Leaving: fade to the page color for 0.2 s. Arriving: the head script adds
+// .pt-in and CSS fades back in, so a failed script can't leave it covered.
+// Back/forward and reduced motion skip it entirely.
 const curtain = document.querySelector<HTMLElement>('.curtain');
 if (curtain && !reduce) {
-  const bars = curtain.querySelectorAll('span');
-  // reveal on load
-  gsap.set(bars, { scaleY: 1, transformOrigin: 'top' });
-  gsap.to(bars, { scaleY: 0, duration: 0.9, ease: 'expo.inOut', stagger: 0.05, delay: 0.05 });
-
   document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((a) => {
     a.addEventListener('click', (e) => {
+      if (e.defaultPrevented) return;
       const url = new URL(a.href);
-      if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target === '_blank') return;
       if (url.pathname === location.pathname) {
         if (url.hash) { e.preventDefault(); lenis ? lenis.scrollTo(url.hash) : document.querySelector(url.hash)?.scrollIntoView(); }
         return;
       }
-      if (/\.(pdf|jpg|png|zip)$/i.test(url.pathname)) return;
+      if (/\.(pdf|jpe?g|png|webp|zip)$/i.test(url.pathname)) return;
       e.preventDefault();
-      gsap.set(bars, { transformOrigin: 'bottom' });
-      gsap.to(bars, { scaleY: 1, duration: 0.7, ease: 'expo.inOut', stagger: 0.05, onComplete: () => { location.href = a.href; } });
+      try { sessionStorage.setItem('pt', '1'); } catch {}
+      root.classList.remove('pt-in');
+      curtain.classList.add('is-leaving');
+      setTimeout(() => { location.href = a.href; }, 200);
     });
   });
-  // back/forward cache: make sure curtain is open
-  window.addEventListener('pageshow', (e) => { if (e.persisted) gsap.set(bars, { scaleY: 0 }); });
+  // back/forward cache: make sure the page isn't left covered
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) { curtain.classList.remove('is-leaving'); root.classList.remove('pt-in'); }
+  });
 }

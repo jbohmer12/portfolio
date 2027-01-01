@@ -62,14 +62,31 @@ Every `git push` redeploys automatically.
 ```
 src/
   data/projects.ts        ← all content
-  layouts/Base.astro      ← nav, cursor, footer/contact, page curtain
-  pages/index.astro       ← home: hero, approach, work index, marquee, recognition
+  layouts/Base.astro      ← nav, footer/contact, still frame, page fade
+  pages/index.astro       ← home: hero, recognition, work index, approach
+  pages/more.astro        ← side projects, earlier work, graphic & print (grouped sets)
   pages/work/[slug].astro ← case-study template (one page per project)
   pages/about.astro
   components/MediaBlock.astro
+  components/Lightbox.astro ← image viewer (sets of images, keyboard and swipe)
   scripts/signal.ts       ← the WebGL shader background
   scripts/main.ts         ← smooth scroll, text reveals, cursor, hover, transitions
   styles/global.css       ← tokens, type scale, shared styles
 ```
 
-Respects `prefers-reduced-motion` (no smooth scroll, no reveals, static shader).
+Respects `prefers-reduced-motion` (no smooth scroll, no reveals, no page fade, static shader).
+
+## Still frames of the visuals
+
+`public/signal/<name>.jpg` are still frames of the Signal patch, one per palette. Each page shows
+its still behind the canvas: it's what visitors see while Three.js loads, and it stays if WebGL
+can't run (locked-down work laptops, old phones), so the hero is never a black screen.
+
+If you change a project's palette or add a project, render its still (needs Python with numpy and Pillow):
+
+```bash
+python3 scripts/render-still.py public/signal/<slug>.jpg '#c1' '#c2' '#c3'
+```
+
+`default.jpg` is the home palette, `ink.jpg` is the light-theme version of the default pages, and
+`about.jpg` is the About palette.

@@ -11,6 +11,7 @@ interface Props {
   palette?: [string, string, string];
   active?: 'work' | 'about' | 'home';
   defaultPalette?: boolean;
+  still?: string; // file in /public/signal/ shown before (or instead of) the live visuals
 }
 const {
   title = `${site.name} · ${site.role}`,
@@ -18,7 +19,10 @@ const {
   palette,
   active = 'home',
   defaultPalette = false,
+  still = 'default',
 } = Astro.props;
+// Pages on the default palette draw white lines in the light theme, so they swap to the ink still.
+const inkInLight = !palette || defaultPalette;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -42,6 +46,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // If the main script never runs, show everything instead of leaving reveals hidden.
+      setTimeout(function () {
+        var r = document.documentElement;
+        if (!r.classList.contains('anim-ready')) r.classList.remove('js');
+      }, 3000);
+      // Arriving from a link on this site: fade in. Back/forward skips it.
+      (function () {
+        try {
+          if (!sessionStorage.getItem('pt')) return;
+          sessionStorage.removeItem('pt');
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          if (!nav || nav.type === 'navigate') document.documentElement.classList.add('pt-in');
+        } catch (e) {}
+      })();
       // Dark by default. A visitor's pick from the toggle is remembered.
       (function () {
         var t;
@@ -51,8 +69,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body data-palette={palette?.join(',')} data-default-palette={defaultPalette ? 'true' : undefined}>
+    <a class="skip mono" href="#main">Skip to content</a>
+    <div class="signal-still" aria-hidden="true" style={`--still:url(/signal/${still}.jpg)`} data-ink={inkInLight ? '' : undefined}></div>
     <canvas id="gl" aria-hidden="true"></canvas>
-    <div class="curtain" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="curtain" aria-hidden="true"></div>
 
     <header class="nav mono">
       <a href="/" class="nav__brand" aria-label="Home">
@@ -89,7 +109,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </div>
     </div>
 
-    <main class="page">
+    <main class="page" id="main">
       <slot />
     </main>
 
@@ -105,7 +125,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
           {site.resume && <a class="btn" href={site.resume} target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>}
         </div>
-        <p class="mono dim" data-reveal>© {new Date().getFullYear()} {site.name}. Designed and coded by me.</p>
+        <p class="mono dim" data-reveal>© <span data-year>{new Date().getFullYear()}</span> {site.name}. Designed and coded by me.</p>
       </div>
     </footer>
 
@@ -113,6 +133,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import '../scripts/main.ts';
     </script>
       <script is:inline>
+      document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
       (function () {
         var root = document.documentElement;
         var meta = document.querySelector('meta[name="theme-color"]');

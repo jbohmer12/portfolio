@@ -712,6 +712,21 @@ const allProjects: Project[] = [
         ],
       },
       {
+        label: 'Inside',
+        title: 'Big horns in small boxes',
+        body: [
+          'A horn is a long, flaring path for the sound, and long paths take up room. The whole trick of the Minirig is finding that room without making the boxes bigger.',
+        ],
+        points: [
+          { k: 'Dual 12', v: 'The two woofers sit in their own chambers at the top and bottom of the box, facing each other. Their sound folds through the inside and leaves through one mouth, so the horn lives inside the box instead of sticking out of it.' },
+          { k: 'Tops', v: 'Three horns stacked in one narrow box, one for each driver, with each driver mounted right behind its own horn.' },
+        ],
+        media: [
+          { src: '/projects/minirig/sub12-cut.jpg', alt: 'Section through the dual 12: the two woofers in their chambers, facing each other, and the folded path to the mouth' },
+          { src: '/projects/minirig/top-cut.jpg', alt: 'Section through a top: the high, mid and low horns stacked, each with its driver right behind it' },
+        ],
+      },
+      {
         label: 'The covers',
         title: 'I built a tool to choose the look',
         body: [
@@ -750,6 +765,20 @@ const allProjects: Project[] = [
           'At home, the tops go on stands and play alone. For a party, they sit on the bins. It’s the same four boxes either way.',
         ],
         media: [{ src: '/projects/minirig/tops.jpg', alt: 'Apartment setup: just the two tops on stands', wide: true }],
+      },
+      {
+        label: 'In progress',
+        title: 'A wider top that does more with one horn',
+        body: [
+          'I’m now designing a second top, for home listening and small parties: wider than it is tall, and pole-mounted over a dual 10 lying on its side. I looked at coaxial drivers, but they were too expensive, so I borrowed the idea behind Danley’s synergy horns instead.',
+          'Every driver shares one horn. A compression driver sits at the throat, two 4 inch mids fire in through the top and bottom walls, and two 8 inch woofers fire in through slots in the side walls. Instead of three separate horns like my first top, one horn carries every driver, in a box that sits low and wide.',
+          'It’s still changing. My latest estimate showed the air behind the woofer slots was swallowing part of the vocals, so I shrank those pockets.',
+        ],
+        media: [
+          { src: '/projects/minirig/wide-rig.jpg', alt: 'The wide top on a pole, over a dual 10 lying on its side' },
+          { src: '/projects/minirig/wide-cut.jpg', alt: 'Section through the wide top: the compression driver at the throat of one horn, with the woofer slots in its side walls' },
+          { src: '/projects/minirig/wide-hero.jpg', alt: 'The wide top: one horn, 90 degrees wide and 52 degrees high', wide: true },
+        ],
       },
       {
         label: 'Status',

@@ -655,7 +655,7 @@ const allProjects: Project[] = [
       { k: 'Role', v: 'Brief, design direction and every decision' },
       { k: 'Status', v: 'Designed, not built yet' },
       { k: 'Type', v: 'Four-box sound system' },
-      { k: 'Made from', v: 'Birch plywood and 3D-printed parts' },
+      { k: 'Made from', v: 'Birch plywood and FDM-printed parts' },
     ],
     stats: [
       { value: '4', label: 'boxes that stack, roll and strap together' },
@@ -688,7 +688,7 @@ const allProjects: Project[] = [
         ],
         points: [
           { k: 'Play big or small', v: 'The tops work alone at home, then sit on bass bins for a party.' },
-          { k: 'Buildable at home', v: 'I’m not a woodworker and I don’t have a shop. The boxes are plywood a cutting service can CNC, and everything custom comes off a home 3D printer.' },
+          { k: 'Buildable at home', v: 'I’m not a woodworker and I don’t have a shop. The boxes are plywood a cutting service can CNC, and every custom part is optimized for FDM printing: sized for a home printer bed and shaped to print without supports.' },
           { k: 'Easy to move', v: 'Casters, handles, stacking feet and strap guides, sized to pack into that 5 × 5 unit.' },
           { k: 'Easy to fix', v: 'Covers and horns screw on, so a broken part is a reprint, not a rebuild.' },
         ],

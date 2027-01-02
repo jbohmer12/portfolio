@@ -722,8 +722,7 @@ const allProjects: Project[] = [
         ],
         media: [
           { src: '/projects/tri-band-isolator/boards/isolator_main_3d.webp', alt: 'MAIN board, 3D view', caption: 'MAIN, 3D', fit: 'contain', bg: '#141416', wide: true },
-          { src: '/projects/tri-band-isolator/boards/isolator_main_top.webp', alt: 'MAIN board, top layer', caption: 'MAIN, top', fit: 'contain', bg: '#141416' },
-          { src: '/projects/tri-band-isolator/boards/isolator_main_bottom.webp', alt: 'MAIN board, bottom layer', caption: 'MAIN, bottom', fit: 'contain', bg: '#141416' },
+          { src: '/projects/tri-band-isolator/boards/isolator_main_top.webp', alt: 'MAIN board, top layer', caption: 'MAIN, top', fit: 'contain', bg: '#141416', wide: true },
           { src: '/projects/tri-band-isolator/boards/isolator_deck_3d.webp', alt: 'DECK board with the three band knobs, 3D view', caption: 'DECK', fit: 'contain', bg: '#141416' },
           { src: '/projects/tri-band-isolator/boards/isolator_front_3d.webp', alt: 'FRONT board with the two crossover knobs, 3D view', caption: 'FRONT', fit: 'contain', bg: '#141416' },
           { src: '/projects/tri-band-isolator/boards/isolator_key_3d.webp', alt: 'KEY board with the bypass key and status lights, 3D view', caption: 'KEY', fit: 'contain', bg: '#141416' },

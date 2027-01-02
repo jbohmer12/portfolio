@@ -835,7 +835,6 @@ export const graphic: GraphicItem[] = [
   { src: '/graphic/jack-spread-3.jpg', w: 2400, h: 729, title: 'In The Beginning (There Was Jack)', type: 'Editorial spread', span: 'full' },
   { src: '/graphic/typeface-sketch.jpg', w: 1309, h: 1800, title: 'Custom typeface', type: 'Type design · WIP' },
   { src: '/graphic/salomon-lineup.jpg', w: 1600, h: 900, title: 'Salomon FSF case study', type: 'Presentation design', span: 'wide' },
-  { src: '/graphic/spaced-out.jpg', w: 2000, h: 1000, title: 'Spaced Out', type: 'Record label', span: 'wide' },
   { src: '/graphic/vinyl-photo.jpg', w: 1200, h: 1800, title: 'Off Beat on Time', type: 'Hand-bound book · Vinyl cover' },
   { src: '/graphic/agents-of-change.jpg', w: 1160, h: 873, title: 'Off Beat on Time', type: 'Spread · Agents of Change' },
   { src: '/graphic/offbeat-disco.jpg', w: 2000, h: 1333, title: 'Off Beat on Time', type: 'Printed spread · Disco', span: 'wide' },

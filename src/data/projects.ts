@@ -778,6 +778,20 @@ const allProjects: Project[] = [
           { src: '/projects/minirig/wide-rig.jpg', alt: 'The wide top on a pole, over a dual 10 lying on its side' },
           { src: '/projects/minirig/wide-cut.jpg', alt: 'Section through the wide top: the compression driver at the throat of one horn, with the woofer slots in its side walls' },
           { src: '/projects/minirig/wide-hero.jpg', alt: 'The wide top: one horn, 90 degrees wide and 52 degrees high', wide: true },
+          { src: '/projects/minirig/wide-stack.jpg', alt: 'A pair of wide tops on poles, each over two dual 10s stacked on their sides', wide: true },
+        ],
+      },
+      {
+        label: 'Vintage',
+        title: 'A calmer, vintage take on the covers',
+        body: [
+          'The club look isn’t for every room, so I’m sketching a quieter line: bone-colored cases, a brass-toned mid plug, and three fronts to choose from.',
+          'The fronts are a kumiko lattice in the asanoha star pattern, dark wood-tone slats, or plain panels, and each style fits every box: the three-way top, the dual 12, the dual 10 and the wide top. Like the rest of the system, it’s still in CAD.',
+        ],
+        media: [
+          { src: '/projects/minirig/vintage-lineup.jpg', alt: 'The vintage line: three-way tops on dual 12s and wide tops on dual 10s, in lattice, slat and plain fronts', wide: true },
+          { src: '/projects/minirig/vintage-top.jpg', alt: 'Close up of the three-way top with the asanoha lattice front and the brass-toned mid plug' },
+          { src: '/projects/minirig/vintage-low.jpg', alt: 'The wide tops on dual 10s in all three fronts' },
         ],
       },
       {
@@ -785,7 +799,7 @@ const allProjects: Project[] = [
         title: 'Next: small prints, then one real stack',
         body: [
           'Nothing is built yet. The sound figures so far come from simulation, not a real box, and the strength estimates flagged that the Gradient mouth needs reinforcing before I print it.',
-          'Next I’m printing miniature versions of the top and both bins in PLA to see how everything fits, then building one full stack before the rest. I’m also sketching a calmer, more vintage take on the covers. When it’s proven, I want to release the files and the parts list so anyone can build and customize their own.',
+          'Next I’m printing miniature versions of the top and both bins in PLA to see how everything fits, then building one full stack before the rest. When it’s proven, I want to release the files and the parts list so anyone can build and customize their own.',
         ],
       },
     ],

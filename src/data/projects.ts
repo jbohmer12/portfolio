@@ -654,7 +654,7 @@ const allProjects: Project[] = [
     meta: [
       { k: 'Role', v: 'Brief, design direction and every decision' },
       { k: 'Status', v: 'Designed, not built yet' },
-      { k: 'Built with', v: 'Claude as my CAD partner' },
+      { k: 'Type', v: 'Four-box sound system' },
       { k: 'Made from', v: 'Birch plywood and 3D-printed parts' },
     ],
     stats: [

@@ -1,6 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects, awards, site } from '../data/projects';
+import { projects, awards, site, side, earlier, graphic } from '../data/projects';
+
+// Highlights from the More work page, so it can't be missed at the end of the project list.
+const graphicCount = new Set(graphic.map((g) => g.title)).size;
+const sunwaves = graphic.find((g) => g.title === 'Sunwaves 28' && g.h > g.w) ?? graphic[0];
+const highlights = [
+  { src: side[0].img, label: side[0].title, kind: 'Side project', pos: 'top left', bg: side[0].bg },
+  { src: side[1].img, label: side[1].title, kind: 'Side project', pos: 'top left', bg: side[1].bg },
+  { src: earlier[0].imgs[0].src, label: earlier[0].title, kind: 'SCAD concept', pos: 'center' },
+  { src: sunwaves.src, label: sunwaves.title, kind: 'Graphic & print', pos: 'center 30%' },
+];
 ---
 <Base>
   <!-- ───────── HERO ───────── -->
@@ -88,10 +98,30 @@ import { projects, awards, site } from '../data/projects';
         </li>
       ))}
     </ul>
-    <div class="work__more" data-reveal>
-      <p class="dim">Side projects, product concepts from SCAD, and graphic &amp; print work.</p>
-      <a href="/more" class="btn">More work <span class="arrow">↗</span></a>
-    </div>
+  </section>
+
+  <!-- ───────── MORE WORK HIGHLIGHTS ───────── -->
+  <section class="morework wrap" aria-labelledby="morework-title">
+    <a href="/more" class="morework__card" data-reveal>
+      <div class="morework__head">
+        <div>
+          <p class="mono dim">Keep going</p>
+          <h2 id="morework-title" class="display h-lg morework__title">More work <span class="arrow" aria-hidden="true">↗</span></h2>
+        </div>
+        <p class="morework__sub">{side.length} side projects, {earlier.length} product concepts from SCAD and {graphicCount} graphic &amp; print projects.</p>
+      </div>
+      <ul class="morework__thumbs" role="list">
+        {highlights.map((h) => (
+          <li>
+            <span class="morework__img" style={h.bg ? `background:${h.bg}` : undefined}>
+              <img src={h.src} alt="" loading="lazy" decoding="async" style={`object-position:${h.pos}`} />
+            </span>
+            <span class="morework__label"><span>{h.label}</span><span class="mono dim">{h.kind}</span></span>
+          </li>
+        ))}
+      </ul>
+      <span class="btn btn--solid morework__cta">See all of it <span class="arrow">↗</span></span>
+    </a>
   </section>
 
   <!-- ───────── APPROACH ───────── -->
@@ -218,8 +248,35 @@ import { projects, awards, site } from '../data/projects';
     .row { -webkit-tap-highlight-color: transparent; }
   }
 
-  .work__more { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; padding-top: clamp(28px, 4vw, 48px); }
-  .work__more p { margin: 0; }
+  /* more work highlights: one big card, so the page can't be missed when scrolling fast */
+  .morework { padding-block: clamp(24px, 4vw, 48px) 0; }
+  .morework__card {
+    display: grid; gap: clamp(20px, 3vw, 36px); padding: clamp(20px, 3vw, 40px);
+    border: 1px solid var(--line); border-radius: 8px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    transition: border-color 0.4s var(--ease-out), background 0.4s var(--ease-out);
+  }
+  .morework__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+  .morework__head .mono { margin: 0 0 12px; }
+  .morework__title { margin: 0; }
+  .morework__title .arrow { font-size: 0.6em; vertical-align: 0.35em; }
+  .morework__sub { margin: 0; max-width: 34ch; color: var(--fg-dim); }
+  .morework__thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); }
+  .morework__thumbs li { display: grid; gap: 10px; }
+  .morework__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: var(--bg-2); }
+  .morework__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+  .morework__label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .morework__cta { justify-self: start; }
+  @media (hover: hover) and (pointer: fine) {
+    .morework__card:hover { border-color: var(--fg-dim); }
+    .morework__card:hover .morework__img img { transform: scale(1.05); }
+    .morework__card:hover .morework__cta { background: var(--accent); border-color: var(--accent); color: #fff; }
+  }
+  @media (max-width: 860px) {
+    .morework__thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .morework__label { flex-direction: column; gap: 2px; font-size: 13px; }
+    .morework__cta { justify-self: stretch; justify-content: center; }
+  }
 
   /* approach */
   .intro { padding-block: clamp(80px, 10vw, 160px) clamp(40px, 6vw, 80px); }

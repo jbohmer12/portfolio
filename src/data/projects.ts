@@ -817,10 +817,10 @@ const allProjects: Project[] = [
     meta: [
       { k: 'Role', v: 'Everything: circuit, PCB, enclosure, renders' },
       { k: 'Status', v: 'In progress' },
-      { k: 'Tools', v: 'Rhino, Blender, Flux' },
+      { k: 'Tools', v: 'Rhino, Blender, KiCad' },
       { k: 'Size', v: '280 × 88 × 83 mm' },
     ],
-    cover: { src: '/projects/tri-band-isolator/hero.jpg', alt: 'Tri-Band Isolator in white, three-quarter view', wide: true },
+    cover: { src: '/projects/tri-band-isolator/hero-clear.webp', alt: 'Tri-Band Isolator with the clear shell, three-quarter view', wide: true },
     sections: [
       {
         label: 'What it is',
@@ -852,9 +852,9 @@ const allProjects: Project[] = [
       },
       {
         label: 'Colorways',
-        title: 'One flagship, two explorations',
+        title: 'Three explorations before the clear shell',
         body: [
-          'White with orange is the flagship. Noir and Riso Pop were explorations to see how far the same shape could stretch, from a dark studio piece with brass details to something that looks like a risograph print.',
+          'The clear shell is the one I’m building. White with orange, Noir and Riso Pop were explorations to see how far the same shape could stretch, from a dark studio piece with brass details to something that looks like a risograph print.',
         ],
         media: [
           { src: '/projects/tri-band-isolator/noir-hero.jpg', alt: 'Noir colorway', caption: 'Noir' },
@@ -871,10 +871,31 @@ const allProjects: Project[] = [
         embed: 'scroll-explode',
       },
       {
-        label: 'Status',
-        title: 'Now building the electronics',
+        label: 'Electronics',
+        title: 'Five boards, one signal path',
         body: [
-          'The circuit is fully analog, with a crossover I can tune live and a relay bypass that passes the signal straight through if the power drops. It runs on USB-C. I’m laying out the boards now, starting with power.',
+          'I split the circuit across five boards so the knobs, switches and USB-C port each land exactly where the enclosure needs them. Together they hold more than 400 parts, and they connect with plug-in cables, so a board can come out without soldering.',
+        ],
+        points: [
+          { k: 'Main', v: 'The crossover, the bypass relays and the power supply.' },
+          { k: 'Deck', v: 'The LOW, MID and HIGH knobs and their boost toggles.' },
+          { k: 'Key', v: 'The bypass key and a DRIVE switch I added to give the sound more color.' },
+          { k: 'Front, USB', v: 'The two crossover knobs and the USB-C input.' },
+        ],
+        media: [
+          { src: '/projects/tri-band-isolator/boards/isolator_main_3d.webp', alt: 'Main board, 3D view', caption: 'Main board', fit: 'contain', bg: '#141416', wide: true },
+          { src: '/projects/tri-band-isolator/boards/isolator_main_top.webp', alt: 'Main board, top', caption: 'Main board, top', fit: 'contain', bg: '#141416', wide: true },
+          { src: '/projects/tri-band-isolator/boards/isolator_deck_3d.webp', alt: 'Deck board, 3D view', caption: 'Deck', fit: 'contain', bg: '#141416' },
+          { src: '/projects/tri-band-isolator/boards/isolator_front_3d.webp', alt: 'Front board, 3D view', caption: 'Front', fit: 'contain', bg: '#141416' },
+          { src: '/projects/tri-band-isolator/boards/isolator_key_3d.webp', alt: 'Key board, 3D view', caption: 'Key', fit: 'contain', bg: '#141416' },
+          { src: '/projects/tri-band-isolator/boards/isolator_usb_3d.webp', alt: 'USB-C board, 3D view', caption: 'USB-C', fit: 'contain', bg: '#141416' },
+        ],
+      },
+      {
+        label: 'Status',
+        title: 'Boards designed, ordering next',
+        body: [
+          'The circuit is fully analog, with a crossover I can tune live and a relay bypass that passes the signal straight through if the power drops. It runs on USB-C. All five boards are laid out and pass KiCad’s design checks. I haven’t ordered them yet, so the next step is ordering a first set and testing it on the bench.',
           'The prototype shell prints in clear PLA. The plan for the final one is transparent PETG.',
         ],
       },

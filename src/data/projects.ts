@@ -642,6 +642,115 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: 'minirig',
+    index: '00',
+    title: 'Minirig',
+    kicker: 'A sound system with big-rig sound that fits in a 5 × 5 storage unit, designed so anyone with a 3D printer can build one.',
+    summary:
+      'I wanted the sound of a real club rig without the room a real club rig takes up. The Minirig is my answer: two horn-loaded tops and two bass bins that stack, roll and pack away, built from CNC-cut plywood and parts I can print at home. It’s designed, not built yet.',
+    type: 'Industrial · Product · Audio',
+    year: '2026–',
+    palette: ['#c0713a', '#e2d8c3', '#0d1a12'],
+    meta: [
+      { k: 'Role', v: 'Concept, design direction and every decision' },
+      { k: 'Status', v: 'Designed, not built yet' },
+      { k: 'Built with', v: 'Claude as my CAD partner' },
+      { k: 'Made from', v: 'Birch plywood and 3D-printed parts' },
+    ],
+    stats: [
+      { value: '4', label: 'boxes: two tops, two bass bins' },
+      { value: '7', label: 'cover styles for every printed piece' },
+      { value: '0', label: 'supports needed to print the covers' },
+    ],
+    cover: { src: '/projects/minirig/cover.jpg', alt: 'Two Minirig stacks: green boxes, bone horns and copper Gradient fronts on the dual 12 bass bins', wide: true },
+    sections: [
+      {
+        label: 'Why',
+        title: 'Big sound, small apartment',
+        body: [
+          'At my own events I run two QSC KS118 subs, and I’d rather have a big system at half volume than a small one pushed to the limit. But between my apartment, roommates and a 5 × 5 storage unit, there was nowhere for a rig like that to live.',
+          'So I wrote myself a brief: tops that can play alone at home, bass bins they stack on for a party, wheels, straps, and everything packing into that storage unit. I’m not a woodworker and I don’t have a shop, so anything custom had to come off my 3D printer.',
+        ],
+      },
+      {
+        label: 'Learning',
+        title: 'Taking apart the best',
+        body: [
+          'It started as a miniature Funktion-One. I scaled the horns to stay as close as I could to their Res design, because I wanted to understand why they made each choice. It’s the same thing I do with music: rebuild a track to hear what the other producer did.',
+          'Once I understood the why, I stopped copying and started designing a system of my own.',
+        ],
+      },
+      {
+        label: 'The system',
+        title: 'Four boxes, many setups',
+        body: [
+          'Each top is a three-way speaker where every driver gets its own horn. There are two bass bins to choose from. The dual 10 hides its woofers behind one big mouth, and the dual 12 is a folded horn with its woofers facing each other inside. Both stand upright for height, with a top sitting on them.',
+        ],
+        points: [
+          { k: 'Tops', v: 'Fully horn-loaded, three-way. Each one can run alone on a stand, with no sub.' },
+          { k: 'Bass bins', v: 'Dual 10 or dual 12 folded horn, with the woofers out of sight.' },
+          { k: 'Moving it', v: 'Casters, handles, stacking feet and steel-backed strap guides on every box.' },
+          { k: 'Building it', v: 'Boxes are CNC-cut birch plywood. Covers, horns and trims are printed parts sized for a home printer bed.' },
+        ],
+        media: [
+          { src: '/projects/minirig/stack10.jpg', alt: 'One stack: a top on the dual 10 bass bin', fit: 'contain', bg: '#d3d2cd' },
+          { src: '/projects/minirig/bare10.jpg', alt: 'The same stack with every printed cover taken off', fit: 'contain', bg: '#d3d2cd' },
+          { src: '/projects/minirig/top-closeup.jpg', alt: 'The top: low, mid and high horns, with the copper mid plug', fit: 'contain', bg: '#d3d2cd' },
+          { src: '/projects/minirig/stack12-front.jpg', alt: 'A top on the dual 12 folded horn, from the front', fit: 'contain', bg: '#d3d2cd' },
+        ],
+      },
+      {
+        label: 'Deciding',
+        title: 'I built a tool to choose the look',
+        body: [
+          'The first printed covers didn’t look right to me, and comparing renders one at a time wasn’t getting me anywhere. So I made a configurator: a 3D model of the whole rig where I could swap the cover on every piece, recolor any part and try every setup.',
+          'It also shows how much filament and printing time each mix costs, so every look came with a price. My pick for the tops and dual 10s works out to about 3.5 kg of filament and roughly 90 hours of printing for one stack. Each mix gets a short code, like CAC-A-C-E-A-C, so I can save it and share it.',
+        ],
+        points: [
+          { k: 'Shapes', v: 'Seven cover styles for each of eight pieces, plus six louvre fronts for the dual 12.' },
+          { k: 'Colors', v: 'Eleven themes, or any color on any part. Tap a part on the model to pick it.' },
+          { k: 'Setups', v: 'Ten layouts, from one stack to tops on stands, with notes on strapping and stability.' },
+          { k: 'Cost', v: 'Filament weight and print hours update with every change.' },
+        ],
+        media: [
+          { src: '/projects/minirig/ui-desktop.jpg', alt: 'The configurator: the model on the left, cover choices for each piece on the right', wide: true },
+          { src: '/projects/minirig/covers-strip.jpg', alt: 'Four mixes on the same stack: my pick, Smooth with Turbine, Gills with Armor, all Hive', wide: true },
+          { src: '/projects/minirig/ui-phone.jpg', alt: 'The configurator on a phone', fit: 'contain', bg: '#efe8d9' },
+          { src: '/projects/minirig/ui-colors.jpg', alt: 'The Colors tab: themes, whole sets or single parts', fit: 'contain', bg: '#efe8d9' },
+        ],
+      },
+      {
+        label: 'Identity',
+        title: 'Green, bone and copper',
+        body: [
+          'Deep green boxes, bone horns and copper accents. For the dual 12 I wanted a shutter look that still matched the tops, and Gradient, a louvre front, won by far. Because the covers are separate prints, the same boxes can take a completely different personality.',
+        ],
+        media: [
+          { src: '/projects/minirig/themes-strip.jpg', alt: 'The same stack in the original colors, Oxblood and Blackout', wide: true },
+        ],
+      },
+      {
+        label: 'Setups',
+        title: 'One kit, from the living room to a party',
+        body: [
+          'At home the tops go on stands and play alone. For a party they sit on the bins. The dual 12s can also lie flat under the tops when a low profile works better.',
+        ],
+        media: [
+          { src: '/projects/minirig/setup-tops.jpg', alt: 'Apartment setup: just the two tops on stands', wide: true },
+          { src: '/projects/minirig/setup-flat.jpg', alt: 'Both dual 12s lying flat, with the tops on stands', wide: true },
+        ],
+      },
+      {
+        label: 'Status',
+        title: 'Next: small prints, then one real stack',
+        body: [
+          'Nothing is built yet, and the sound figures so far come from simulation, not a real box. Strength estimates flagged that the Gradient mouth needs reinforcing before it gets printed.',
+          'Next I’m printing miniature versions of the top and both bins in PLA to check how everything fits, then building one full stack before the rest. I’m also exploring a calmer, more vintage take on the covers, and I want to release the files and parts list so anyone can build and customize their own.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'tri-band-isolator',
     index: '07',
     title: 'Tri-Band Isolator',
@@ -719,7 +828,7 @@ const allProjects: Project[] = [
   },
 ];
 
-const order = ['redline', 'step', 'colectivo-under', 'random-map', 'ooln', 'exalt', 'tri-band-isolator', 'club-de-lo-roto'];
+const order = ['redline', 'step', 'colectivo-under', 'random-map', 'ooln', 'exalt', 'minirig', 'tri-band-isolator', 'club-de-lo-roto'];
 export const projects: Project[] = order
   .map((slug) => allProjects.find((p) => p.slug === slug)!)
   .map((p, i) => ({ ...p, index: String(i + 1).padStart(2, '0') }));

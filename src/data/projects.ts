@@ -642,6 +642,169 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: 'minirig',
+    index: '00',
+    title: 'Minirig',
+    kicker: 'A club-sized sound system designed to pack into a 5 × 5 storage unit, and for anyone with a 3D printer to build.',
+    summary:
+      'I wanted the sound of a real club rig with none of the room it takes up. So I set myself a brief with hard limits, learned from the best speakers I know, and designed a four-box system in plywood and printed parts. It isn’t built yet. This is the design, and the decisions that shaped it.',
+    type: 'Industrial · Product · Audio',
+    year: '2026–',
+    palette: ['#c0713a', '#e2d8c3', '#0d1a12'],
+    meta: [
+      { k: 'Role', v: 'Brief, design direction and every decision' },
+      { k: 'Status', v: 'Designed, not built yet' },
+      { k: 'Type', v: 'Four-box sound system' },
+      { k: 'Made from', v: 'Birch plywood and FDM-printed parts' },
+    ],
+    stats: [
+      { value: '4', label: 'boxes that stack, roll and strap together' },
+      { value: '7', label: 'printed cover styles for every piece' },
+      { value: '2', label: 'bass bins to choose from: dual 10 or dual 12' },
+    ],
+    cover: { src: '/projects/minirig/hero.jpg', alt: 'Two Minirig stacks: green boxes, bone horns and copper Gradient fronts on the dual 12 bass bins', wide: true },
+    sections: [
+      {
+        label: 'The problem',
+        title: 'A big sound with nowhere to live',
+        body: [
+          'At my own events I run two QSC KS118 subs. I’d always rather have a big system at half volume than a small one pushed to its limit. But I live in an apartment with roommates, and all my gear shares a 5 × 5 storage unit. A rig that size had nowhere to go.',
+        ],
+      },
+      {
+        label: 'Learning',
+        title: 'Rebuilding the best to see how it works',
+        body: [
+          'I started by trying to shrink a Funktion-One. I kept the horns as close as I could to their Res design, scaled down, because I wanted to understand why each choice was made. It’s how I learn music too: rebuild a track to hear what the other producer did.',
+          'Copying taught me the rules. Then I put the copy down and wrote my own brief.',
+        ],
+        media: [{ src: '/projects/minirig/stack10.jpg', alt: 'One stack: a three-way top on the dual 10 bass bin' }, { src: '/projects/minirig/top-detail.jpg', alt: 'The top: a separate horn for each driver, and the copper mid plug' }],
+      },
+      {
+        label: 'The brief',
+        title: 'Four rules for every decision',
+        body: [
+          'Before modeling anything new, I wrote down what the system had to do. Every choice after that got checked against these four.',
+        ],
+        points: [
+          { k: 'Play big or small', v: 'The tops work alone at home, then sit on bass bins for a party.' },
+          { k: 'Buildable at home', v: 'I’m not a woodworker and I don’t have a shop. The boxes are plywood a cutting service can CNC, and every custom part is optimized for FDM printing: sized for a home printer bed and shaped to print without supports.' },
+          { k: 'Easy to move', v: 'Casters, handles, stacking feet and strap guides, sized to pack into that 5 × 5 unit.' },
+          { k: 'Easy to fix', v: 'Covers and horns screw on, so a broken part is a reprint, not a rebuild.' },
+        ],
+      },
+      {
+        label: 'Decisions',
+        title: 'What I changed my mind about',
+        body: [
+          'Most of the design came from saying no. Each of these started as something I wanted and ended as something I cut or changed, once I held it up to the brief.',
+        ],
+        points: [
+          { k: 'Cardioid subs', v: 'Cut. They aim the bass forward, but they made a system meant to stay simple too complicated.' },
+          { k: 'LED strips', v: 'Cut, to keep the build simple.' },
+          { k: 'Custom steel', v: 'Replaced with printed parts. I can’t make custom steel, and neither can most people who’d build this.' },
+          { k: 'Dual 10 sub', v: 'I didn’t like how the first version looked, so I redesigned it with the woofers hidden inside, firing out of one big mouth. That also made it more compact.' },
+          { k: 'Dual 12 sub', v: 'The 10s felt a little small for bigger events, so I added a folded-horn dual 12, woofers facing each other inside, standing upright so a top can sit on it.' },
+        ],
+        media: [
+          { src: '/projects/minirig/bare.jpg', alt: 'The dual 10 stack with every printed cover taken off' },
+          { src: '/projects/minirig/stack12.jpg', alt: 'A top on the dual 12 folded horn' },
+        ],
+      },
+      {
+        label: 'Inside',
+        title: 'Big horns in small boxes',
+        body: [
+          'A horn is a long, flaring path for the sound, and long paths take up room. The whole trick of the Minirig is finding that room without making the boxes bigger.',
+        ],
+        points: [
+          { k: 'Dual 12', v: 'The two woofers sit in their own chambers at the top and bottom of the box, facing each other. Their sound folds through the inside and leaves through one mouth, so the horn lives inside the box instead of sticking out of it.' },
+          { k: 'Tops', v: 'Three horns stacked in one narrow box, one for each driver, with each driver mounted right behind its own horn.' },
+        ],
+        media: [
+          { src: '/projects/minirig/sub12-cut.jpg', alt: 'Section through the dual 12: the two woofers in their chambers, facing each other, and the folded path to the mouth' },
+          { src: '/projects/minirig/top-cut.jpg', alt: 'Section through a top: the high, mid and low horns stacked, each with its driver right behind it' },
+        ],
+      },
+      {
+        label: 'The covers',
+        title: 'I built a tool to choose the look',
+        body: [
+          'I didn’t like the first printed covers, and judging renders one at a time wasn’t getting me to a decision. So I made a configurator: a 3D model of the whole rig where I could swap the cover on every piece, recolor any part and try every setup.',
+          'The part that changed my choices was cost. The tool shows how much filament and printing time each mix takes, so every look came with a price. My pick for one dual 10 stack comes to about 3.5 kg of filament and roughly 90 hours of printing. Each mix also gets a short code, like CAC-A-C-E-A-C, so I can save it and send it to someone.',
+        ],
+        points: [
+          { k: 'Shapes', v: 'Seven cover styles for each of eight pieces, plus six louvre fronts for the dual 12.' },
+          { k: 'Colors', v: 'Eleven themes, or any color on any part. Tap a part on the model to pick it.' },
+          { k: 'Setups', v: 'Ten layouts, with notes on strapping and stability for each.' },
+          { k: 'Cost', v: 'Filament weight and print hours update with every change.' },
+        ],
+        media: [
+          { src: '/projects/minirig/ui-desktop.jpg', alt: 'The configurator: the model on the left, cover choices for each piece on the right', wide: true },
+          { src: '/projects/minirig/covers-lineup.jpg', alt: 'Four cover mixes on the same stack: my pick, Smooth with Turbine, Gills with Armor, and all Hive', wide: true },
+          { src: '/projects/minirig/ui-phone.jpg', alt: 'The configurator on a phone', fit: 'contain', bg: '#efe8d9' },
+          { src: '/projects/minirig/ui-colors.jpg', alt: 'The Colors tab: themes, whole sets or single parts', fit: 'contain', bg: '#efe8d9' },
+        ],
+      },
+      {
+        label: 'Identity',
+        title: 'Green, bone and copper',
+        body: [
+          'Deep green boxes, bone horns and copper accents. For the dual 12 I wanted a shutter look that still matched the tops, and of the six fronts I tried, Gradient won by far.',
+          'Because the covers are separate prints, the same boxes can take on a whole new personality without touching the wood.',
+        ],
+        media: [
+          { src: '/projects/minirig/gradient-detail.jpg', alt: 'Close-up of the Gradient louvre front on the dual 12', wide: true },
+          { src: '/projects/minirig/colorways.jpg', alt: 'The same stack in the original colors, Oxblood and Blackout', wide: true },
+        ],
+      },
+      {
+        label: 'Setups',
+        title: 'From the living room to a party',
+        body: [
+          'At home, the tops go on stands and play alone. For a party, they sit on the bins. It’s the same four boxes either way.',
+        ],
+        media: [{ src: '/projects/minirig/tops.jpg', alt: 'Apartment setup: just the two tops on stands', wide: true }],
+      },
+      {
+        label: 'In progress',
+        title: 'A wider top that does more with one horn',
+        body: [
+          'I’m now designing a second top, for home listening and small parties: wider than it is tall, and pole-mounted over a dual 10 lying on its side. I looked at coaxial drivers, but they were too expensive, so I borrowed the idea behind Danley’s synergy horns instead.',
+          'Every driver shares one horn. A compression driver sits at the throat, two 4 inch mids fire in through the top and bottom walls, and two 8 inch woofers fire in through slots in the side walls. Instead of three separate horns like my first top, one horn carries every driver, in a box that sits low and wide.',
+          'It’s still changing. My latest estimate showed the air behind the woofer slots was swallowing part of the vocals, so I shrank those pockets.',
+        ],
+        media: [
+          { src: '/projects/minirig/wide-rig.jpg', alt: 'The wide top on a pole, over a dual 10 lying on its side' },
+          { src: '/projects/minirig/wide-cut.jpg', alt: 'Section through the wide top: the compression driver at the throat of one horn, with the woofer slots in its side walls' },
+          { src: '/projects/minirig/wide-hero.jpg', alt: 'The wide top: one horn, 90 degrees wide and 52 degrees high', wide: true },
+          { src: '/projects/minirig/wide-stack.jpg', alt: 'A pair of wide tops on poles, each over two dual 10s stacked on their sides', wide: true },
+        ],
+      },
+      {
+        label: 'Vintage',
+        title: 'A calmer, vintage take on the covers',
+        body: [
+          'The club look isn’t for every room, so I’m sketching a quieter line: bone-colored cases, a brass-toned mid plug, and three fronts to choose from.',
+          'The fronts are a kumiko lattice in the asanoha star pattern, dark wood-tone slats, or plain panels, and each style fits every box: the three-way top, the dual 12, the dual 10 and the wide top. Like the rest of the system, it’s still in CAD.',
+        ],
+        media: [
+          { src: '/projects/minirig/vintage-lineup.jpg', alt: 'The vintage line: three-way tops on dual 12s and wide tops on dual 10s, in lattice, slat and plain fronts', wide: true },
+          { src: '/projects/minirig/vintage-top.jpg', alt: 'Close up of the three-way top with the asanoha lattice front and the brass-toned mid plug' },
+          { src: '/projects/minirig/vintage-low.jpg', alt: 'The wide tops on dual 10s in all three fronts' },
+        ],
+      },
+      {
+        label: 'Status',
+        title: 'Next: small prints, then one real stack',
+        body: [
+          'Nothing is built yet. The sound figures so far come from simulation, not a real box, and the strength estimates flagged that the Gradient mouth needs reinforcing before I print it.',
+          'Next I’m printing miniature versions of the top and both bins in PLA to see how everything fits, then building one full stack before the rest. When it’s proven, I want to release the files and the parts list so anyone can build and customize their own.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'tri-band-isolator',
     index: '07',
     title: 'Tri-Band Isolator',
@@ -719,7 +882,7 @@ const allProjects: Project[] = [
   },
 ];
 
-const order = ['redline', 'step', 'colectivo-under', 'random-map', 'ooln', 'exalt', 'tri-band-isolator', 'club-de-lo-roto'];
+const order = ['redline', 'step', 'colectivo-under', 'random-map', 'ooln', 'exalt', 'minirig', 'tri-band-isolator', 'club-de-lo-roto'];
 export const projects: Project[] = order
   .map((slug) => allProjects.find((p) => p.slug === slug)!)
   .map((p, i) => ({ ...p, index: String(i + 1).padStart(2, '0') }));

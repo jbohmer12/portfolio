@@ -654,7 +654,7 @@ const allProjects: Project[] = [
     meta: [
       { k: 'Role', v: 'Everything: circuit, PCB, enclosure, renders' },
       { k: 'Status', v: 'In progress' },
-      { k: 'Tools', v: 'Rhino, Blender, Flux' },
+      { k: 'Tools', v: 'Rhino, Blender, KiCad' },
       { k: 'Size', v: '280 × 88 × 83 mm' },
     ],
     cover: { src: '/projects/tri-band-isolator/hero.jpg', alt: 'Tri-Band Isolator in white, three-quarter view', wide: true },
@@ -708,10 +708,31 @@ const allProjects: Project[] = [
         embed: 'scroll-explode',
       },
       {
-        label: 'Status',
-        title: 'Now building the electronics',
+        label: 'Electronics',
+        title: 'Five boards, one signal path',
         body: [
-          'The circuit is fully analog, with a crossover I can tune live and a relay bypass that passes the signal straight through if the power drops. It runs on USB-C. I’m laying out the boards now, starting with power.',
+          'I split the circuit across five boards so the knobs, switches and USB-C port each land exactly where the enclosure needs them. Together they hold more than 400 parts, and they connect with plug-in cables, so a board can come out without soldering.',
+        ],
+        points: [
+          { k: 'Main', v: 'The crossover, the bypass relays and the power supply.' },
+          { k: 'Deck', v: 'The LOW, MID and HIGH knobs and their boost toggles.' },
+          { k: 'Key, Front, USB', v: 'The bypass key, the two crossover knobs and the USB-C input.' },
+        ],
+        media: [
+          { src: '/projects/tri-band-isolator/boards/isolator_main_3d.webp', alt: 'Main board, 3D view', caption: 'Main board', wide: true },
+          { src: '/projects/tri-band-isolator/boards/isolator_main_top.webp', alt: 'Main board, top', caption: 'Main board, top' },
+          { src: '/projects/tri-band-isolator/boards/isolator_main_bottom.webp', alt: 'Main board, bottom', caption: 'Main board, bottom' },
+          { src: '/projects/tri-band-isolator/boards/isolator_deck_3d.webp', alt: 'Deck board, 3D view', caption: 'Deck' },
+          { src: '/projects/tri-band-isolator/boards/isolator_key_3d.webp', alt: 'Key board, 3D view', caption: 'Key' },
+          { src: '/projects/tri-band-isolator/boards/isolator_front_3d.webp', alt: 'Front board, 3D view', caption: 'Front' },
+          { src: '/projects/tri-band-isolator/boards/isolator_usb_3d.webp', alt: 'USB-C board, 3D view', caption: 'USB-C' },
+        ],
+      },
+      {
+        label: 'Status',
+        title: 'Boards done, prototype next',
+        body: [
+          'The circuit is fully analog, with a crossover I can tune live and a relay bypass that passes the signal straight through if the power drops. It runs on USB-C. All five boards are laid out and pass KiCad’s design checks. Next is building a first set and testing it on the bench.',
           'The prototype shell prints in clear PLA. The plan for the final one is transparent PETG.',
         ],
       },

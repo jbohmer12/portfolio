@@ -9,7 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   palette?: [string, string, string];
-  active?: 'work' | 'about' | 'home';
+  active?: 'work' | 'more' | 'about' | 'home';
   defaultPalette?: boolean;
   still?: string; // file in /public/signal/ shown before (or instead of) the live visuals
 }
@@ -81,6 +81,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <span class="nav__status"><i class="dot"></i>Open to work</span>
       <nav class="nav__links" aria-label="Main">
         <a href="/#work" aria-current={active === 'work' ? 'page' : undefined}>Work</a>
+        <a href="/more" aria-current={active === 'more' ? 'page' : undefined}>More work</a>
         <a href="/about" aria-current={active === 'about' ? 'page' : undefined}>About</a>
         <a href="#contact">Contact</a>
         <button class="theme-toggle" type="button" data-theme-toggle><i class="theme-toggle__icon" aria-hidden="true"></i><span data-theme-label>Light</span></button>
@@ -95,8 +96,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="menu" id="menu" aria-hidden="true" data-menu>
       <nav class="menu__links" aria-label="Mobile">
         <a href="/#work" class="display"><span class="mono">01</span>Work</a>
-        <a href="/about" class="display"><span class="mono">02</span>About</a>
-        <a href="#contact" class="display"><span class="mono">03</span>Contact</a>
+        <a href="/more" class="display"><span class="mono">02</span>More work</a>
+        <a href="/about" class="display"><span class="mono">03</span>About</a>
+        <a href="#contact" class="display"><span class="mono">04</span>Contact</a>
       </nav>
       <div class="menu__foot mono">
         <span class="nav__status"><i class="dot"></i>Open to work</span>
